@@ -730,6 +730,45 @@ function getInitialPage() {
   return "home";
 }
 
+function BackendHealthPopup() {
+  const [status, setStatus] = useState("checking"); // "checking" | "online" | "offline"
+
+  async function checkHealth() {
+    setStatus("checking");
+    try {
+      await apiFetch("/");
+      setStatus("online");
+    } catch {
+      setStatus("offline");
+    }
+  }
+
+  useEffect(() => {
+    checkHealth();
+    const id = setInterval(checkHealth, 30000);
+    return () => clearInterval(id);
+  }, []);
+
+  const label =
+    status === "online"
+      ? "Backend Online"
+      : status === "offline"
+      ? "Backend Offline"
+      : "Checking Backend...";
+
+  return (
+    <button
+      type="button"
+      className={`health-popup ${status}`}
+      onClick={checkHealth}
+      title="Click to re-check backend health"
+    >
+      <span className="health-dot" />
+      <span>{label}</span>
+    </button>
+  );
+}
+
 export default function App() {
   const [page, setPage] = useState(getInitialPage);
   const [adminLoggedIn, setAdminLoggedIn] = useState(Boolean(getToken()));
@@ -815,6 +854,8 @@ export default function App() {
           </div>
         ))}
       </div>
+
+      <BackendHealthPopup />
     </>
   );
 }

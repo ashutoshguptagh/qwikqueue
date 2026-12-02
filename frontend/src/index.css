@@ -699,3 +699,38 @@ input:focus, select:focus {
     grid-template-columns: 1fr;
   }
 }
+
+/* Sticky Backend Health Popup */
+.health-popup {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #111827;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+}
+
+.health-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+.health-popup.online .health-dot {
+  background: #16a34a;
+}
+
+.health-popup.offline .health-dot {
+  background: #dc2626;
+}
