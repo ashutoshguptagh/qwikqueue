@@ -2,6 +2,14 @@
 
 Live Demo: https://qwikqueue.vercel.app/
 
+Screenshots:
+<img width="1916" height="862" alt="image" src="https://github.com/user-attachments/assets/4f7bab83-c23e-41c3-9f5f-8ef651fee51d" />
+<img width="1902" height="877" alt="image" src="https://github.com/user-attachments/assets/9f76ade7-5072-4c41-b2cb-297070451fe0" />
+<img width="1901" height="865" alt="image" src="https://github.com/user-attachments/assets/87aa3daf-98f4-4e41-9b76-52605dfef140" />
+
+
+
+
 
 A full-stack queue management system built with **FastAPI**, **Supabase (PostgreSQL + Auth)**, and **React (Vite)**.
 
