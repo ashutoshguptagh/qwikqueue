@@ -1,5 +1,8 @@
 # QwikQueue – Smart Queue Management System
 
+Live Demo: https://qwikqueue.vercel.app/
+
+
 A full-stack queue management system built with **FastAPI**, **Supabase (PostgreSQL + Auth)**, and **React (Vite)**.
 
 ## Features
